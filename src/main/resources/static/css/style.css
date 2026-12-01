@@ -700,7 +700,7 @@ body {
     margin-top: 4%;
 }
 
-/* Delete buttons: soft red like the error messages in the frontend, not a solid red block */
+/* Delete buttons */
 .delete button {
     background-color: #fae8e3;
     border: 1px solid #f0c8bf;
@@ -712,11 +712,6 @@ body {
     background-color: #f6dcd5;
     border-color: #9e2929;
 }
-
-/* ------------------------------------------------------------------
-   Student dashboard look: the teacher pages use the same colours,
-   rounded panels and pill-shaped menu as the React frontend.
-   ------------------------------------------------------------------ */
 
 .brand {
     font-size: 24px;
@@ -752,7 +747,7 @@ body {
     letter-spacing: -1px;
 }
 
-/* Panels and tables get the same 16px rounded corners as the frontend */
+/* Panels and tables */
 .form-card,
 .quiz-section,
 .quiz-table-container,
@@ -761,7 +756,7 @@ body {
     border-radius: 16px;
 }
 
-/* Table headers: small uppercase labels like in the student dashboard */
+/* Table headers*/
 .quiz-table th,
 .category-table th {
     font-size: 12px;
@@ -783,7 +778,7 @@ body {
     letter-spacing: 0.8px;
 }
 
-/* Visible keyboard focus, same as the frontend */
+/* Visible keyboard focus */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,

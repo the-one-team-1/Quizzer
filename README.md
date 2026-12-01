@@ -95,6 +95,24 @@ erDiagram
     AnswerOption ||--o{ Answer : selected
 ```
 
+## REST API
+
+The REST API is documented with Swagger (springdoc-openapi). You can see every endpoint there and try it with **Try it out**.
+
+- Production: <https://quizzer-git-quizzer001.2.rahtiapp.fi/swagger-ui/index.html>
+- Local: <http://localhost:8080/swagger-ui/index.html> (when the backend is running)
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/quizzes` | All published quizzes |
+| GET | `/api/quizzes/{id}` | A published quiz by id |
+| GET | `/api/quizzes/{id}/questions` | Questions of a quiz with their answer options |
+| GET | `/api/quizzes/{id}/results` | Number of correct and wrong answers per question |
+| POST | `/api/answers` | Submit an answer, request body `{ "answerOptionId": 1 }` |
+| GET | `/api/categories` | All categories |
+| GET | `/api/categories/{id}` | A category by id |
+| GET | `/api/categories/{id}/quizzes` | Published quizzes of a category |
+
 ## Development Approach
 
 The project is developed incrementally through sprints. Each sprint introduces new features and improvements based on the Product Owner's requirements and the team's backlog.
