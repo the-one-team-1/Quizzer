@@ -24,6 +24,7 @@ Students can browse published quizzes, filter them by category, answer questions
 ## Sprint Retrospectives
 
 - [Sprint 1](https://edu.flinga.fi/s/EZSPN9H)
+- [Sprint 2](https://edu.flinga.fi/s/EA6KX67)
 
 ## Features
 
