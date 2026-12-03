@@ -19,11 +19,12 @@ Students can browse published quizzes, filter them by category, answer questions
 - [Dipen Rajbanshi](https://github.com/Dipen-Rajbanshi)
 - [Polina Emelianova](https://github.com/pe010101)
 
-[Quizzer Project Backlog](https://github.com/orgs/the-one-team-1/projects/2)
+[Quizzer Project Backlog](https://github.com/orgs/the-one-team-1/projects/2/views/1?filterQuery=)
 
 ## Sprint Retrospectives
 
 - [Sprint 1](https://edu.flinga.fi/s/EZSPN9H)
+- [Sprint 2](https://edu.flinga.fi/s/EA6KX67)
 
 ## Features
 
