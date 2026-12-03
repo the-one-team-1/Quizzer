@@ -6,7 +6,8 @@ type Review = {
     comment: string;
 };
 
-export default function AddReview() {
+export default function AddReview(
+    { quizName }: {quizName: string }) {
     const [review, setReview] = useState<Review>({
         name: "",
         rating: 0,
@@ -25,38 +26,81 @@ export default function AddReview() {
 
     return (
         <div className="review-form">
-            <h2>Add a review</h2>
+            <h2>Add a Review for "{quizName}"</h2>
 
             <label className="review-field">
-                <span>Name</span>
+                <span>Nickname *</span>
                 <input
                     className="review-name"
                     type="text"
-                    placeholder="Anonymous"
+                    placeholder=""
                     value={review.name}
                     onChange={(e) => setReview({ ...review, name: e.target.value })}
                 />
             </label>
 
             <div className="review-field">
-                <span>Rating</span>
+                <span>Rating *</span>
                 <div className="review-stars">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                        <button
-                            className="review-star"
-                            key={star}
-                            type="button"
-                            aria-label={`Rate ${star} out of 5`}
-                            onClick={() => setReview({ ...review, rating: star })}
-                        >
-                            {star <= review.rating ? "★" : "☆"}
-                        </button>
-                    ))}
+                    <label className="review-rating-option">
+                        <input
+                            type="radio"
+                            name="rating"
+                            value={1}
+                            checked={review.rating === 1}
+                            onChange={() => setReview({ ...review, rating: 1 })}
+                        />
+                        <span>1 - Useless</span>
+                    </label>
+
+                    <label className="review-rating-option">
+                        <input
+                            type="radio"
+                            name="rating"
+                            value={2}
+                            checked={review.rating === 2}
+                            onChange={() => setReview({ ...review, rating: 2 })}
+                        />
+                        <span>2 - Poor</span>
+                    </label>
+
+                    <label className="review-rating-option">
+                        <input
+                            type="radio"
+                            name="rating"
+                            value={3}
+                            checked={review.rating === 3}
+                            onChange={() => setReview({ ...review, rating: 3 })}
+                        />
+                        <span>3 - OK</span>
+                    </label>
+
+                    <label className="review-rating-option">
+                        <input
+                            type="radio"
+                            name="rating"
+                            value={4}
+                            checked={review.rating === 4}
+                            onChange={() => setReview({ ...review, rating: 4 })}
+                        />
+                        <span>4 - Good</span>
+                    </label>
+
+                    <label className="review-rating-option">
+                        <input
+                            type="radio"
+                            name="rating"
+                            value={5}
+                            checked={review.rating === 5}
+                            onChange={() => setReview({ ...review, rating: 5 })}
+                        />
+                        <span>5 - Excellent</span>
+                    </label>
                 </div>
             </div>
 
             <label className="review-field">
-                <span>Comment</span>
+                <span>Review *</span>
                 <textarea
                     placeholder="Write your review"
                     rows={6}

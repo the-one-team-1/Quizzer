@@ -653,13 +653,22 @@ footer {
   outline-offset: 2px;
 }
 
-.review-stars {
-  display: flex;
-  gap: 8px;
+.review-rating-options {
+  display: grid;
+  gap: 10px;
 }
 
-.review-star {
-  padding: 4px 8px;
-  font-size: 26px;
-  line-height: 1.2;
+.review-rating-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.review-rating-option input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
 }
