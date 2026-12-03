@@ -5,6 +5,7 @@ import type { Question, Quiz } from "../types";
 import QuestionCard from "../components/QuestionCard";
 import { byDifficulty, formatDate } from "../utils";
 import { ErrorMessage, Loading } from "../components/Status";
+import AddReview from "../components/AddReview";
 
 // Take a quiz: one question at a time, then a summary of your own score
 export default function QuizPage() {
@@ -119,6 +120,7 @@ export default function QuizPage() {
           <p className="next-step">
             <Link to={"/quizzes/" + quiz.id + "/results"}>See how everyone answered →</Link>
           </p>
+          <AddReview />
         </section>
       )}
     </>

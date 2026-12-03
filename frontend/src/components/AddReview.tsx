@@ -1,5 +1,4 @@
 import { useState } from "react";
-import QuizCard from "./QuizCard";
 
 type Review = {
     name: string;
@@ -7,13 +6,13 @@ type Review = {
     comment: string;
 };
 
-export default function ReviewCard() {
-    const [review, setReview] = useState<Review> ({
+export default function AddReview() {
+    const [review, setReview] = useState<Review>({
         name: "",
         rating: 0,
         comment: "",
     });
-    
+
     const handleSubmit = () => {
         console.log("Review submitted:", {
             name: review.name || "Anonymous",
@@ -21,43 +20,52 @@ export default function ReviewCard() {
             comment: review.comment,
         });
 
-        setReview({
-            name: "",
-            rating: 0,
-            comment: "",
-        });
-    }
+        setReview({ name: "", rating: 0, comment: "" });
+    };
 
-    return(
-        <div>
-            <h2>Add a Review for @{QuizCard.name}</h2>
+    return (
+        <div className="review-form">
+            <h2>Add a review</h2>
 
-            <input 
-                type="text"
-                placeholder="Anonymous"
-                value={review.name}
-                onChange={(e) => setReview({ ...review, name: e.target.value })}
-            />
+            <label className="review-field">
+                <span>Name</span>
+                <input
+                    className="review-name"
+                    type="text"
+                    placeholder="Anonymous"
+                    value={review.name}
+                    onChange={(e) => setReview({ ...review, name: e.target.value })}
+                />
+            </label>
 
-            <div>
-                {[1, 2, 3, 4, 5].map((star) => (
-                    <button
-                        key={star}
-                        type="button"
-                        onClick={() => setReview({ ...review, rating: star })}
-                    >
-                        {star <= review.rating ? "★" : "✩"}
-                    </button>
-                ))}
+            <div className="review-field">
+                <span>Rating</span>
+                <div className="review-stars">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                            className="review-star"
+                            key={star}
+                            type="button"
+                            aria-label={`Rate ${star} out of 5`}
+                            onClick={() => setReview({ ...review, rating: star })}
+                        >
+                            {star <= review.rating ? "★" : "☆"}
+                        </button>
+                    ))}
+                </div>
             </div>
 
-            <textarea 
-                placeholder="Write your review" 
-                value={review.comment}
-                onChange={(e) => setReview({ ...review, comment: e.target.value})}
-            />
-            
-            <button onClick={handleSubmit}>Submit</button>
+            <label className="review-field">
+                <span>Comment</span>
+                <textarea
+                    placeholder="Write your review"
+                    rows={6}
+                    value={review.comment}
+                    onChange={(e) => setReview({ ...review, comment: e.target.value })}
+                />
+            </label>
+
+            <button type="button" onClick={handleSubmit}>Submit</button>
         </div>
-    )
+    );
 }

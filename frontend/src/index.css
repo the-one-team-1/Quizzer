@@ -604,3 +604,62 @@ footer {
   border-color: var(--bad);
   background: var(--bad-soft);
 }
+
+/* Review form shown after completing a quiz */
+.review-form {
+  display: grid;
+  gap: 22px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.review-form h2 {
+  margin: 0;
+}
+
+.review-field {
+  display: grid;
+  gap: 8px;
+  max-width: 680px;
+  font-weight: 600;
+}
+
+.review-name,
+.review-field textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+}
+
+.review-name {
+  max-width: 520px;
+  min-height: 48px;
+}
+
+.review-field textarea {
+  min-height: 160px;
+  resize: vertical;
+  font-weight: 400;
+}
+
+.review-name:focus,
+.review-field textarea:focus {
+  outline: 3px solid #d69932;
+  outline-offset: 2px;
+}
+
+.review-stars {
+  display: flex;
+  gap: 8px;
+}
+
+.review-star {
+  padding: 4px 8px;
+  font-size: 26px;
+  line-height: 1.2;
+}
