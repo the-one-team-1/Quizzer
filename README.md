@@ -269,3 +269,6 @@ The frontend uses the `VITE_BACKEND_URL` environment variable to connect to the 
 - The production deployment uses the environment variable configured in the hosting platform.
 
 Do not commit local environment files or put private secrets in Vite environment variables. Variables prefixed with `VITE_` are exposed to the browser.
+
+## License
+Quizzer is licensed under the [MIT license](https://github.com/the-one-team-1/Quizzer/blob/main/LICENSE).
