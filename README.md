@@ -239,6 +239,8 @@ The backend must also be running for the frontend to retrieve quiz data and subm
 
 ### 4. Run Backend Tests
 
+Run the tests in projects root folder. The tests use seperete in-memory H2 database, so they dont change the development or production data.
+
 **Windows:**
 
 ```powershell
@@ -250,6 +252,14 @@ The backend must also be running for the frontend to retrieve quiz data and subm
 ```bash
 ./mvnw test
 ```
+
+To run only one test class, for example the quizz tests:
+
+```bash
+./mvnw test -Dtest=QuizControllerTest
+```
+
+If all tests pass the output ends wuth `BUILD SUCCESS`.
 
 ### 5. Build the Frontend
 
