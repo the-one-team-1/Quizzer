@@ -120,7 +120,7 @@ export default function QuizPage() {
           <p className="next-step">
             <Link to={"/quizzes/" + quiz.id + "/results"}>See how everyone answered →</Link>
           </p>
-          <AddReview quizName={quiz.name} />
+          <AddReview quizId={quiz.id} quizName={quiz.name} />
         </section>
       )}
     </>

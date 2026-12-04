@@ -66,3 +66,30 @@ export function getCategory(categoryId: number): Promise<Category> {
 export function getCategoryQuizzes(categoryId: number): Promise<Quiz[]> {
   return getJson<Quiz[]>("/api/categories/" + categoryId + "/quizzes");
 }
+
+export type ReviewRequest = {
+  name: string;
+  rating: number;
+  comment: string;
+};
+
+export async function submitReview(
+              quizId: number, 
+              review: ReviewRequest,
+            ): Promise<void> {
+      const response = await fetch(
+        `${BACKEND_URL}/api/quizzes/${quizId}/reviews`,
+        {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+          },
+          body:JSON.stringify(review),
+        },
+      );
+
+      if (!response.ok) {
+        throw new Error(await errorMessage(response));
+      }
+}
