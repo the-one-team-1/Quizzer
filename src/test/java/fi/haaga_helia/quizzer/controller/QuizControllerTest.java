@@ -2,12 +2,7 @@ package fi.haaga_helia.quizzer.controller;
 
 import java.time.LocalDateTime;
 
-import static org.hamcrest.Matchers.containsInAnyOrder;
-import static org.hamcrest.Matchers.everyItem;
-import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.hasSize;
-import static org.hamcrest.Matchers.is;
-import static org.hamcrest.Matchers.not;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,17 +44,13 @@ public class QuizControllerTest {
 
     @BeforeEach
     void setUp() {
-        // Delete in dependency order so foreign keys don't block
+        // Empty the database before each test
+        // Answers and answer options are deleted first because they point to questions and quizzes
         answerRepository.deleteAll();
         answerOptionRepository.deleteAll();
         questionRepository.deleteAll();
         quizRepository.deleteAll();
         categoryRepository.deleteAll();
-    }
-
-    private Quiz saveQuiz(String name, boolean published) {
-        Quiz quiz = new Quiz(name, "Description of " + name, "SWD4TA020", published, LocalDateTime.now(), null);
-        return quizRepository.save(quiz);
     }
 
     @Test
@@ -71,27 +62,28 @@ public class QuizControllerTest {
 
     @Test
     public void getAllQuizzesReturnsListOfQuizzesWhenPublishedQuizzesExist() throws Exception {
-        saveQuiz("Java Basics", true);
-        saveQuiz("SQL Basics", true);
+        Quiz firstQuiz = new Quiz("Java Basics", "Java quiz", "SWD4TA020", true, LocalDateTime.now(), null);
+        Quiz secondQuiz = new Quiz("SQL Basics", "SQL quiz", "SWD4TA020", true, LocalDateTime.now(), null);
+        quizRepository.save(firstQuiz);
+        quizRepository.save(secondQuiz);
 
         this.mockMvc.perform(get("/api/quizzes"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)))
-                .andExpect(jsonPath("$[*].name", containsInAnyOrder("Java Basics", "SQL Basics")))
-                .andExpect(jsonPath("$[*].published", everyItem(is(true))));
+                .andExpect(jsonPath("$[0].name").value("Java Basics"))
+                .andExpect(jsonPath("$[1].name").value("SQL Basics"));
     }
 
     @Test
     public void getAllQuizzesDoesNotReturnUnpublishedQuizzes() throws Exception {
-        saveQuiz("Java Basics", true);
-        saveQuiz("SQL Basics", true);
-        saveQuiz("Unfinished Quiz", false);
+        Quiz publishedQuiz = new Quiz("Java Basics", "Java quiz", "SWD4TA020", true, LocalDateTime.now(), null);
+        Quiz unpublishedQuiz = new Quiz("Draft Quiz", "Not ready yet", "SWD4TA020", false, LocalDateTime.now(), null);
+        quizRepository.save(publishedQuiz);
+        quizRepository.save(unpublishedQuiz);
 
         this.mockMvc.perform(get("/api/quizzes"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(2)))
-                .andExpect(jsonPath("$[*].name", containsInAnyOrder("Java Basics", "SQL Basics")))
-                .andExpect(jsonPath("$[*].name", not(hasItem("Unfinished Quiz"))));
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].name").value("Java Basics"));
     }
-
 }
