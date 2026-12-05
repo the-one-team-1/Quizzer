@@ -1,7 +1,7 @@
 // Communication with the backend REST API
 // Components call these functions
 
-import type { AnswerResponse, Category, Question, QuestionResult, Quiz } from "../types";
+import type { AnswerResponse, Category, Question, QuestionResult, Quiz, Review } from "../types";
 
 export const BACKEND_URL: string = import.meta.env.VITE_BACKEND_URL;
 
@@ -92,4 +92,8 @@ export async function submitReview(
       if (!response.ok) {
         throw new Error(await errorMessage(response));
       }
+}
+
+export function getReviews(quizId: number): Promise<Review[]> {
+  return getJson<Review[]>("/api/quizzes/" + quizId + "/reviews");
 }

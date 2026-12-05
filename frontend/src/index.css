@@ -677,3 +677,47 @@ footer {
   justify-self: start;
   width: fit-content;
 }
+
+/* Student reviews displayed below the quiz information */
+.review-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.review-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.review-header span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.review-card p {
+  margin: 0 0 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.review-card small {
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .review-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
