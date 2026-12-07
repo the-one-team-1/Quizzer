@@ -52,10 +52,11 @@ Students can browse published quizzes, filter them by category, answer questions
 The application's data model consists of the following entities:
 
 - **Category:** Represents a group of related quizzes. Each category has a unique ID, name, and description. A category can contain multiple quizzes.
-- **Quiz:** Represents a quiz with a unique ID, name, description, course code, publication status, and creation timestamp. A quiz can contain multiple questions and can belong to zero or one category.
+- **Quiz:** Represents a quiz with a unique ID, name, description, course code, publication status, and creation timestamp. A quiz can contain multiple questions and can belong to zero or one category. A quiz can also have many reviews.
 - **Question:** Represents a question within a quiz. Each question has a unique ID, question text, and difficulty level. A question belongs to one quiz and can contain multiple answer options.
 - **Answer Option:** Represents an available answer for a question. Each option has a unique ID, option text, and a boolean value indicating whether it is correct.
 - **Answer:** Represents an answer submitted by a quiz taker. It stores the selected answer, creation time, and whether the answer was correct.
+- **Review:** Represents a student's feedback on a quiz. Each review has a unique ID, a name, a rating score, comment text, and a creation timestamp.
 
 ### Entity Relationship Diagram
 
@@ -89,8 +90,16 @@ erDiagram
         boolean correct
         LocalDateTime answeredAt
     }
+    Review {
+        Long id PK
+        String name
+        int rating
+        string comment
+        LocalDateTime createdAt
+    }
     Category o|--o{ Quiz : organizes
     Quiz ||--o{ Question : contains
+    Quiz ||--o{ Review : critiqued_in
     Question ||--o{ AnswerOption : contains
     Question ||--o{ Answer : receives
     AnswerOption ||--o{ Answer : selected
