@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { submitReview } from "../services/api";
 
 type Review = {
     name: string;
@@ -6,22 +7,40 @@ type Review = {
     comment: string;
 };
 
+type AddReviewProps = {
+    quizId: number;
+    quizName: string;
+}
+
 export default function AddReview(
-    { quizName }: {quizName: string }) {
+    { quizId, quizName }: AddReviewProps) {
     const [review, setReview] = useState<Review>({
         name: "",
         rating: 0,
         comment: "",
     });
+    const [message, setMessage] = useState("");
 
-    const handleSubmit = () => {
-        console.log("Review submitted:", {
-            name: review.name || "Anonymous",
-            rating: review.rating,
-            comment: review.comment,
-        });
+    const handleSubmit = async () => {
+        const name = review.name.trim();
+        const comment = review.comment.trim();
 
-        setReview({ name: "", rating: 0, comment: "" });
+        if (!name || review.rating < 1 || review.rating > 5 || !comment) {
+            setMessage("Please enter a nickname, choose a rating, and write a review.");
+            return;
+        }
+        try {
+            await submitReview(quizId, {
+                name: review.name.trim(),
+                rating: review.rating,
+                comment: review.comment.trim(),
+            });
+
+            setMessage("Review submitted successfully.");
+            setReview({ name: "", rating: 0, comment: "" });
+        } catch {
+            setMessage("Could not submit the review. Please try again.");
+        }
     };
 
     return (
@@ -110,6 +129,7 @@ export default function AddReview(
             </label>
 
             <button type="button" onClick={handleSubmit}>Submit</button>
+            {message && <p role="status">{message}</p>}
         </div>
     );
 }

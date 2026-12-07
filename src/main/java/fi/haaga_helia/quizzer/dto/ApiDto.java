@@ -21,6 +21,8 @@ public class ApiDto {
 
     public record AnswerResponse(boolean correct, List<Long> correctOptionIds) {}
 
+    public record ReviewRequest(String name, Integer rating, String comment) {}
+
     public record QuestionResultDto(Long questionId, String questionText, String questionDifficulty,
             long totalAnswers, long correctAnswers, long wrongAnswers) {}
 }

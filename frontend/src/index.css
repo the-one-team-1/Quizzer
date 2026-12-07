@@ -672,3 +672,8 @@ footer {
   margin: 0;
   accent-color: var(--accent);
 }
+
+.review-form > button {
+  justify-self: start;
+  width: fit-content;
+}
