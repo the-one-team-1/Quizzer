@@ -23,6 +23,13 @@ public class ApiDto {
 
     public record ReviewRequest(String name, Integer rating, String comment) {}
 
+    public record ReviewResponse(
+        Long id,
+        String name,
+        int rating,
+        String comment,
+        LocalDateTime createdAt) {}
+
     public record QuestionResultDto(Long questionId, String questionText, String questionDifficulty,
             long totalAnswers, long correctAnswers, long wrongAnswers) {}
 }

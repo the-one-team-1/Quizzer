@@ -44,3 +44,11 @@ export interface QuestionResult {
   correctAnswers: number;
   wrongAnswers: number;
 }
+
+export interface Review {
+  id: number;
+  name: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
+}
