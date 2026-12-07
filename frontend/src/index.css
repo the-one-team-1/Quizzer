@@ -721,3 +721,53 @@ footer {
     flex-direction: column;
   }
 }
+
+
+/* Review edit form and action buttons */
+.review-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.review-actions button {
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.review-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.review-edit-form {
+  display: grid;
+  gap: 14px;
+}
+
+.review-edit-form h3 {
+  margin: 0;
+}
+
+.review-edit-form .review-field {
+  display: grid;
+  gap: 8px;
+}
+
+.review-edit-form input[type="text"],
+.review-edit-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.review-edit-form textarea {
+  resize: vertical;
+}
+

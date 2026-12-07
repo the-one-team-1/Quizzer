@@ -5,9 +5,11 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -38,13 +40,11 @@ public class ReviewController {
     public ResponseEntity<List<ReviewResponse>> getReviews(
             @PathVariable Long quizId) {
 
-        // Check whether the quiz exists
         if (!quizRepository.existsById(quizId)) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND, "Quiz not found");
         }
 
-        // Find reviews belonging to this quiz
         List<ReviewResponse> reviews = reviewRepository.findByQuiz_Id(quizId)
                 .stream()
                 .map(review -> new ReviewResponse(
@@ -64,6 +64,59 @@ public class ReviewController {
             @PathVariable Long quizId,
             @RequestBody ReviewRequest request) {
 
+        validateReviewRequest(request);
+
+        var quiz = quizRepository.findById(quizId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Quiz not found"));
+
+        Review review = new Review(
+                request.name().trim(),
+                request.rating(),
+                request.comment().trim(),
+                quiz);
+
+        reviewRepository.save(review);
+
+        return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+
+    // Edit an existing review
+    @PutMapping("/{reviewId}")
+    public ResponseEntity<Void> updateReview(
+            @PathVariable Long quizId,
+            @PathVariable Long reviewId,
+            @RequestBody ReviewRequest request) {
+
+        validateReviewRequest(request);
+
+        Review review = findReviewForQuiz(quizId, reviewId);
+
+        review.setName(request.name().trim());
+        review.setRating(request.rating());
+        review.setComment(request.comment().trim());
+
+        reviewRepository.save(review);
+
+        return ResponseEntity.noContent().build();
+    }
+
+    // Delete an existing review
+    @DeleteMapping("/{reviewId}")
+    public ResponseEntity<Void> deleteReview(
+            @PathVariable Long quizId,
+            @PathVariable Long reviewId) {
+
+        Review review = findReviewForQuiz(quizId, reviewId);
+
+        reviewRepository.delete(review);
+
+        return ResponseEntity.noContent().build();
+    }
+
+    // Validate review data before saving
+    private void validateReviewRequest(ReviewRequest request) {
+
         if (request == null
                 || request.name() == null
                 || request.name().isBlank()
@@ -77,17 +130,20 @@ public class ReviewController {
                     HttpStatus.BAD_REQUEST,
                     "Valid name, rating, and comment are required");
         }
+    }
 
-        var quiz = quizRepository.findById(quizId)
+    // Find a review and verify that it belongs to the requested quiz
+    private Review findReviewForQuiz(Long quizId, Long reviewId) {
+
+        Review review = reviewRepository.findById(reviewId)
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Quiz not found"));
+                        HttpStatus.NOT_FOUND, "Review not found"));
 
-        reviewRepository.save(new Review(
-                request.name().trim(),
-                request.rating(),
-                request.comment().trim(),
-                quiz));
+        if (!review.getQuiz().getId().equals(quizId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Review not found");
+        }
 
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+        return review;
     }
 }
