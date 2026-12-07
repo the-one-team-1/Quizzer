@@ -18,6 +18,9 @@ export default function QuestionCard({ question, number, total, onAnswered }: Qu
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // disable question once right answer found
+  const [completed, setCompleted] = useState(false);
+
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     if (selectedId === null || isSubmitting) return;
@@ -27,6 +30,12 @@ export default function QuestionCard({ question, number, total, onAnswered }: Qu
     try {
       // The backend stores the answer and tells if it was correct
       const response = await submitAnswer(selectedId);
+    
+      // question closes once right answer found
+      if (response.correct) {
+        setCompleted(true);
+      }
+
       setResult(response);
       setSubmittedId(selectedId);
       onAnswered(response.correct);
@@ -57,7 +66,8 @@ export default function QuestionCard({ question, number, total, onAnswered }: Qu
       </div>
       <h3>{question.questionText}</h3>
 
-      <fieldset disabled={isSubmitting}>
+      {/* add "|| completed" */}
+      <fieldset disabled={isSubmitting || completed}>
         <legend className="visually-hidden">Answer options</legend>
         {question.answerOptions.map((option) => (
           <label key={option.id} className={optionClass(option.id)}>
@@ -73,7 +83,11 @@ export default function QuestionCard({ question, number, total, onAnswered }: Qu
         ))}
       </fieldset>
 
-      <button type="submit" disabled={selectedId === null || isSubmitting}>
+        {/* add "|| completed" */}
+      <button 
+        type="submit" 
+        disabled={selectedId === null || isSubmitting || completed}
+      >
         {isSubmitting ? "Sending…" : "Submit your answer"}
       </button>
 
