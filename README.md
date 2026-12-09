@@ -151,7 +151,7 @@ The project is developed incrementally through sprints. Each sprint introduces n
 
 ## Project Status
 
-Sprint 2 release preparation.
+Original development project completed.
 
 ## Definition of Done
 
