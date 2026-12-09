@@ -21,6 +21,7 @@ import fi.haaga_helia.quizzer.repository.AnswerOptionRepository;
 import fi.haaga_helia.quizzer.repository.CategoryRepository;
 import fi.haaga_helia.quizzer.repository.QuestionRepository;
 import fi.haaga_helia.quizzer.repository.QuizRepository;
+import fi.haaga_helia.quizzer.repository.ReviewRepository;
 
 class SampleQuizDataTests {
 
@@ -30,12 +31,13 @@ class SampleQuizDataTests {
 		CategoryRepository categories = mock(CategoryRepository.class);
 		QuestionRepository questions = mock(QuestionRepository.class);
 		AnswerOptionRepository answerOptions = mock(AnswerOptionRepository.class);
+		ReviewRepository reviews = mock(ReviewRepository.class);
 		Category existing = new Category("Programming", "Existing category");
 		when(categories.findByName("Programming")).thenReturn(List.of(existing));
 		when(categories.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
 		when(quizzes.saveAll(any())).thenAnswer(invocation -> invocation.getArgument(0));
 
-		new QuizzerBackendApplication().generateTestData(quizzes, categories, questions, answerOptions).run();
+		new QuizzerBackendApplication().generateTestData(quizzes, categories, questions, answerOptions, reviews).run();
 
 		ArgumentCaptor<List<Quiz>> saved = ArgumentCaptor.captor();
 		verify(quizzes).saveAll(saved.capture());
@@ -73,9 +75,10 @@ class SampleQuizDataTests {
 		CategoryRepository categories = mock(CategoryRepository.class);
 		QuestionRepository questions = mock(QuestionRepository.class);
 		AnswerOptionRepository answerOptions = mock(AnswerOptionRepository.class);
+		ReviewRepository reviews = mock(ReviewRepository.class);
 		when(quizzes.count()).thenReturn(1L);
 
-		new QuizzerBackendApplication().generateTestData(quizzes, categories, questions, answerOptions).run();
+		new QuizzerBackendApplication().generateTestData(quizzes, categories, questions, answerOptions, reviews).run();
 
 		verify(quizzes, never()).saveAll(any());
 		verify(categories, never()).save(any(Category.class));

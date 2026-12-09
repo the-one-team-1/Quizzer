@@ -12,10 +12,12 @@ import fi.haaga_helia.quizzer.model.AnswerOption;
 import fi.haaga_helia.quizzer.model.Category;
 import fi.haaga_helia.quizzer.model.Question;
 import fi.haaga_helia.quizzer.model.Quiz;
+import fi.haaga_helia.quizzer.model.Review;
 import fi.haaga_helia.quizzer.repository.AnswerOptionRepository;
 import fi.haaga_helia.quizzer.repository.CategoryRepository;
 import fi.haaga_helia.quizzer.repository.QuestionRepository;
 import fi.haaga_helia.quizzer.repository.QuizRepository;
+import fi.haaga_helia.quizzer.repository.ReviewRepository;
 
 @SpringBootApplication
 public class QuizzerBackendApplication {
@@ -27,7 +29,7 @@ public class QuizzerBackendApplication {
 	@Bean
 	public CommandLineRunner generateTestData(QuizRepository quizRepository,
 			CategoryRepository categoryRepository, QuestionRepository questionRepository,
-			AnswerOptionRepository answerOptionRepository) {
+			AnswerOptionRepository answerOptionRepository, ReviewRepository reviewRepository) {
 		return args -> {
 			if (quizRepository.count() == 0) {
 				Category programming = getOrCreateCategory(categoryRepository, "Programming", "Programming languages and concepts.");
@@ -43,6 +45,7 @@ public class QuizzerBackendApplication {
 						new Quiz("Cybersecurity Basics", "Review common security concepts.", "SEC101", true, null, security)));
 
 				seedQuestions(quizzes, questionRepository, answerOptionRepository);
+				seedReviews(quizzes, reviewRepository);
 			}
 		};
 	}
@@ -123,4 +126,46 @@ public class QuizzerBackendApplication {
 		return repository.save(new Category(name, description));
 	}
 
+	private void seedReviews(List<Quiz> quizzes, ReviewRepository reviewRepository) {
+		List<Review> reviews = new ArrayList<>();
+
+		// Reviews for Java Basics Quiz
+		reviews.add(new Review("Alice Johnson", 5, "Excellent quiz! Great for learning Java fundamentals. Clear questions and good difficulty progression.", quizzes.get(0)));
+		reviews.add(new Review("Bob Smith", 4, "Very useful quiz. I learned a lot about inheritance and polymorphism. Some questions could be more challenging.", quizzes.get(0)));
+		reviews.add(new Review("Carol Davis", 5, "Perfect for beginners! The main method question was particularly helpful. Would recommend.", quizzes.get(0)));
+		reviews.add(new Review("David Wilson", 3, "Good content but some questions were confusing. The explanations could be clearer.", quizzes.get(0)));
+		reviews.add(new Review("Emma Brown", 4, "Solid quiz for Java learners. Covers important concepts well.", quizzes.get(0)));
+
+		// Reviews for Web Development Quiz
+		reviews.add(new Review("Frank Miller", 4, "Great introduction to web technologies. HTML and CSS questions were spot on.", quizzes.get(1)));
+		reviews.add(new Review("Grace Lee", 5, "Fantastic quiz! JavaScript section was particularly well-designed. Very engaging.", quizzes.get(1)));
+		reviews.add(new Review("Henry Clark", 4, "Good variety of questions. Would be better with some CSS flexbox and grid questions.", quizzes.get(1)));
+		reviews.add(new Review("Iris Martinez", 5, "Perfect for anyone starting web development. Highly recommend this quiz!", quizzes.get(1)));
+		reviews.add(new Review("Jack Thompson", 3, "Decent quiz but needs more modern JavaScript questions like async/await.", quizzes.get(1)));
+
+		// Reviews for Database Basics Quiz
+		reviews.add(new Review("Karen White", 5, "Excellent SQL quiz! All fundamental concepts are covered. This helped me prepare for my exam.", quizzes.get(2)));
+		reviews.add(new Review("Leo Garcia", 4, "Good basic SQL knowledge test. Would love to see more complex JOIN scenarios.", quizzes.get(2)));
+		reviews.add(new Review("Maya Patel", 5, "Very comprehensive and well-structured. The PRIMARY KEY question was crucial.", quizzes.get(2)));
+		reviews.add(new Review("Nathan Roberts", 4, "Solid quiz for database fundamentals. Clear and concise questions.", quizzes.get(2)));
+		reviews.add(new Review("Olivia Taylor", 3, "Basic but good. Needed more variety in question types.", quizzes.get(2)));
+
+		// Reviews for Software Testing Quiz
+		reviews.add(new Review("Paul Anderson", 5, "Outstanding quiz on testing methodologies! Really helped me understand the differences between test types.", quizzes.get(3)));
+		reviews.add(new Review("Quinn Harris", 4, "Very informative. The black-box vs white-box question was enlightening.", quizzes.get(3)));
+		reviews.add(new Review("Rachel Young", 5, "Excellent coverage of testing concepts. Perfect for QA professionals.", quizzes.get(3)));
+		reviews.add(new Review("Steven Hall", 4, "Good quiz but could include questions about test automation tools.", quizzes.get(3)));
+		reviews.add(new Review("Tina Moore", 3, "Decent introduction to testing. Wish there were more practical examples.", quizzes.get(3)));
+
+		// Reviews for Cybersecurity Basics Quiz
+		reviews.add(new Review("Uma Sharma", 5, "Absolutely essential information for everyone! The MFA question was particularly important.", quizzes.get(4)));
+		reviews.add(new Review("Victor Chang", 4, "Great quiz on security basics. Covered password security well.", quizzes.get(4)));
+		reviews.add(new Review("Wendy Foster", 5, "Fantastic resource for understanding cybersecurity. HTTPS explanation was clear and helpful.", quizzes.get(4)));
+		reviews.add(new Review("Xavier Lopez", 4, "Solid security overview. Would benefit from questions about phishing and social engineering.", quizzes.get(4)));
+		reviews.add(new Review("Yara Ahmed", 3, "Basic security concepts are covered but could be more in-depth.", quizzes.get(4)));
+
+		reviewRepository.saveAll(reviews);
+	}
+
 }
+
