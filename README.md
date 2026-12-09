@@ -37,6 +37,8 @@ Students can browse published quizzes, filter them by category, answer questions
 - Receive immediate feedback on whether an answer is correct.
 - View a personal score summary after completing a quiz.
 - View aggregated quiz statistics, including total answers and correct and incorrect answers per question.
+- Post reviews for quizzes.
+- See other students' reviews for quizzes.
 
 ### Teacher Interface
 
