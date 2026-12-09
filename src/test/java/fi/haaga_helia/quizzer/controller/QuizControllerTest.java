@@ -13,12 +13,15 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import fi.haaga_helia.quizzer.model.AnswerOption;
+import fi.haaga_helia.quizzer.model.Question;
 import fi.haaga_helia.quizzer.model.Quiz;
 import fi.haaga_helia.quizzer.repository.AnswerOptionRepository;
 import fi.haaga_helia.quizzer.repository.AnswerRepository;
 import fi.haaga_helia.quizzer.repository.CategoryRepository;
 import fi.haaga_helia.quizzer.repository.QuestionRepository;
 import fi.haaga_helia.quizzer.repository.QuizRepository;
+import fi.haaga_helia.quizzer.repository.ReviewRepository;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -42,13 +45,15 @@ public class QuizControllerTest {
     @Autowired
     private CategoryRepository categoryRepository;
 
+    @Autowired
+    private ReviewRepository reviewRepository;
+
     @BeforeEach
     void setUp() {
-        // Empty the database before each test
-        // Answers and answer options are deleted first because they point to questions and quizzes
         answerRepository.deleteAll();
         answerOptionRepository.deleteAll();
         questionRepository.deleteAll();
+        reviewRepository.deleteAll();
         quizRepository.deleteAll();
         categoryRepository.deleteAll();
     }
@@ -85,5 +90,52 @@ public class QuizControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].name").value("Java Basics"));
+    }
+
+    @Test
+    public void getQuestionsByQuizIdReturnsEmptyListWhenQuizDoesNotHaveQuestions() throws Exception {
+        Quiz quiz = new Quiz("Java Basics", "Java quiz", "SWD4TA020", true, LocalDateTime.now(), null);
+        quizRepository.save(quiz);
+
+        this.mockMvc.perform(get("/api/quizzes/" + quiz.getId() + "/questions"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(0)));
+    }
+
+    @Test
+    public void getQuestionsByQuizIdReturnsListOfQuestionsWhenQuizHasQuestions() throws Exception {
+        Quiz quiz = new Quiz("Java Basics", "Java quiz", "SWD4TA020", true, LocalDateTime.now(), null);
+        quizRepository.save(quiz);
+
+        Question question = new Question();
+        question.setQuestionText("What is 2 + 2?");
+        question.setQuiz(quiz);
+        questionRepository.save(question);
+
+        AnswerOption rightOption = new AnswerOption();
+        rightOption.setOptionText("4");
+        rightOption.setCorrect(true);
+        rightOption.setQuestion(question);
+        answerOptionRepository.save(rightOption);
+
+        AnswerOption wrongOption = new AnswerOption();
+        wrongOption.setOptionText("5");
+        wrongOption.setCorrect(false);
+        wrongOption.setQuestion(question);
+        answerOptionRepository.save(wrongOption);
+
+        this.mockMvc.perform(get("/api/quizzes/" + quiz.getId() + "/questions"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].questionText").value("What is 2 + 2?"))
+                .andExpect(jsonPath("$[0].answerOptions", hasSize(2)))
+                .andExpect(jsonPath("$[0].answerOptions[0].optionText").value("4"))
+                .andExpect(jsonPath("$[0].answerOptions[1].optionText").value("5"));
+    }
+
+    @Test
+    public void getQuestionsByQuizIdReturnsErrorWhenQuizDoesNotExist() throws Exception {
+        this.mockMvc.perform(get("/api/quizzes/999999/questions"))
+                .andExpect(status().isNotFound());
     }
 }
