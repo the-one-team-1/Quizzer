@@ -85,6 +85,10 @@ body {
     padding: 0 20px;
 }
 
+.page-container.wide {
+    max-width: 1250px;
+}
+
 .page-heading {
     margin-bottom: 35px;
 }
