@@ -22,8 +22,8 @@
 
         <nav>
             <a th:href="@{/}" class="nav-link">Dashboard</a>
-            <a th:href="@{/quizzes/new}" class="nav-link active">Create Quiz</a>
-            <a th:href="@{/categories}" class="nav-link">Manage Categories</a>
+            <a th:href="@{/quizzes/new}" class="nav-link">Create Quiz</a>
+            <a th:href="@{/categories}" class="nav-link active">Manage Categories</a>
         </nav>
 
         <div class="user-profile">
@@ -82,11 +82,7 @@
                     Description <span>*</span>
                 </label>
 
-                <textarea id="description" 
-                th:field="*{description}" 
-                rows="4" 
-                required
-                >
+                <textarea id="description" th:field="*{description}" rows="4" required>
                 </textarea>
 
                 <small>
