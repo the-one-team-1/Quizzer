@@ -6,10 +6,11 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 public class CorsConfig implements WebMvcConfigurer {
-   public CorsConfig() {
-   }
 
-   public void addCorsMappings(CorsRegistry registry) {
-      registry.addMapping("/api/**").allowedOriginPatterns(new String[]{"http://localhost:*", "https://*.onrender.com"}).allowedMethods(new String[]{"GET", "POST", "OPTIONS"}).allowedHeaders(new String[]{"*"});
-   }
+    public CorsConfig() {
+    }
+
+    public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping("/api/**").allowedOriginPatterns(new String[]{"http://localhost:*", "https://*.onrender.com"}).allowedMethods(new String[]{"GET", "POST", "PUT", "DELETE", "OPTIONS"}).allowedHeaders(new String[]{"*"});
+    }
 }
